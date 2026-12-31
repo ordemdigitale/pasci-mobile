@@ -16,6 +16,7 @@ import { ArrowLeft, ChevronDown, Check } from 'lucide-react-native';
 import { useQuery } from '@tanstack/react-query';
 import { dataService } from '../services/dataService';
 import { useDomainesPrioritaires, useRegions } from '../constants/oscDomaines';
+import OrganesGouvernance from '../components/OrganesGouvernance';
 
 // Première entrée de chaque liste : permet d'effacer un choix fait par erreur
 const NONE_OPTION = { value: '', label: '— Aucun —' };
@@ -690,7 +691,7 @@ export default function RejoindreScreen() {
                 onChange={set('manuelProcedures')}
               />
               <SelectPicker
-                label="Plan d'action pour l'année en cours ?"
+                label="L'organisation a-t-elle un plan d'action pour l'année en cours ?"
                 placeholder="Sélectionnez"
                 value={form.planActionAnneeCours}
                 options={BOOLEAN_OPTIONS}
@@ -784,7 +785,7 @@ export default function RejoindreScreen() {
               {renderInput('dateProchaineDesignation', 'Prochaine date de désignation', 'AAAA-MM-JJ')}
               {renderInput('nbActivites', 'Nombre d’activités réalisées dans les 12 derniers mois', '0', 'number-pad')}
               {renderInput('dateDerniereActivite', 'Date de la dernière activité réalisée', 'AAAA-MM-JJ')}
-              {renderTextarea('organesGouvernance', 'Organes de gouvernance', 'AG, CA, BE, CC, DE, CG, CS...')}
+              <OrganesGouvernance valeur={form.organesGouvernance} onChange={set('organesGouvernance')} />
               {renderTextarea('paysCouverture', "Pays de couverture en plus de la Côte d'Ivoire", 'Citez au moins un pays si applicable...')}
             </View>
           </View>
